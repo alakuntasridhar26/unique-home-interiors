@@ -1,3 +1,3 @@
 export default {
-  base: '/unique-home-interiors/',
+  base: process.env.GITHUB_ACTIONS ? '/unique-home-interiors/' : '/',
 };
