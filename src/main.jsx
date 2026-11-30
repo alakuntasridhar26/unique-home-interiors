@@ -17,15 +17,53 @@ const inspiration = [
   ['Slow mornings', 'Bedroom', 'photo-1616486338812-3dadae4b4ace', 'A serene bedroom with layered natural textures'],
   ['A place to gather', 'Dining', 'photo-1600566753086-00f18fb6b3ea', 'A warm dining area with timber accents'],
 ];
-const concepts = [
-  ['01 / Living', 'Earthy, open & easy', 'photo-1600210492486-724fe5c67fb0', 'Living room reference with a natural palette and sculptural furniture', 'A reference direction in natural textures and a relaxed palette.'],
-  ['02 / Kitchen', 'Light with intention', 'photo-1600607687939-ce8a6c25118c', 'Kitchen reference with a stone island and understated cabinets', 'A reference direction balancing clean lines with warm materials.'],
+const workCategories = [
+  ['all', 'All work'],
+  ['living', 'Living, kitchen & dining'],
+  ['master', 'Master bedrooms'],
+  ['kids', 'Kids’ bedrooms'],
+  ['guest', 'Guest bedrooms'],
 ];
+const works = [
+  [3, 'TV feature wall', 'living', 'Living room 3D design with a timber TV feature wall and entryway'],
+  [4, 'Lounge perspective', 'living', 'Living room 3D design with a sofa facing a textured feature wall'],
+  [5, 'Dining toward the kitchen', 'living', 'Open-plan 3D design connecting the dining area and kitchen'],
+  [6, 'A place to gather', 'living', 'Dining room 3D design with a round table and pendant lighting'],
+  [7, 'Green kitchen · island view', 'living', 'Modular kitchen 3D design with green cabinetry and a dark countertop'],
+  [8, 'Green kitchen · galley view', 'living', 'Galley kitchen 3D design with green cabinets and timber accents'],
+  [9, 'Green kitchen · entry view', 'living', 'Kitchen 3D design viewed from the adjoining hallway'],
+  [10, 'Green kitchen · worktop view', 'living', 'Kitchen 3D design with green lower cabinets and a stone backsplash'],
+  [11, 'Console & entry', 'living', 'Interior 3D design of a timber console and decorated entry wall'],
+  [12, 'Open-plan overview', 'living', 'Open-plan home 3D design showing the living, dining and kitchen areas'],
+  [13, 'Lounge and dining', 'living', 'Living and dining room 3D design with timber and warm neutral finishes'],
+  [14, 'Timber entry detail', 'living', 'Home entry 3D design with a timber door and decorative wall panel'],
+  [15, 'Family lounge', 'living', 'Living room 3D design with a sectional sofa and textured feature wall'],
+  [16, 'Main entrance door', 'living', '3D design of a timber main entrance door and adjacent hallway'],
+  [17, 'Puja niche & lounge', 'living', 'Home interior 3D design with a timber-framed puja niche'],
+  [19, 'Master bedroom · bedside view', 'master', 'Master bedroom 3D design with a soft neutral palette and timber door'],
+  [20, 'Master bedroom · lounge view', 'master', 'Master bedroom 3D design with a bed, accent chair and wall art'],
+  [21, 'Master bedroom · wardrobe view', 'master', 'Master bedroom 3D design with full-height fitted wardrobes'],
+  [22, 'Master bedroom · feature wall', 'master', 'Master bedroom 3D design with upholstered headboard and wardrobe storage'],
+  [24, 'Kids’ room · storage wall', 'kids', 'Kids’ bedroom 3D design with pastel built-in cabinetry'],
+  [25, 'Kids’ room · bed and storage', 'kids', 'Kids’ bedroom 3D design with a playful arched bed feature and storage'],
+  [26, 'Kids’ room · feature wall', 'kids', 'Kids’ bedroom 3D design with pastel wall panels and built-in wardrobes'],
+  [27, 'Kids’ room · wardrobe view', 'kids', 'Kids’ bedroom 3D design showing the bed and colorful storage wall'],
+  [29, 'Guest bedroom · wardrobe view', 'guest', 'Guest bedroom 3D design with a full-height wardrobe and timber door'],
+  [30, 'Guest bedroom · dressing corner', 'guest', 'Guest bedroom 3D design with a dressing and storage corner'],
+  [31, 'Guest bedroom · study nook', 'guest', 'Guest bedroom 3D design with a compact desk and overhead cabinets'],
+  [32, 'Guest bedroom · worktop view', 'guest', 'Guest bedroom 3D design showing a compact study desk and storage'],
+  [33, 'Guest bedroom · quiet details', 'guest', 'Guest bedroom 3D design with soft wall art and low-profile storage'],
+];
+const workCategoryNames = Object.fromEntries(workCategories.slice(1));
 const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [activeWorkCategory, setActiveWorkCategory] = useState('all');
+  const visibleWorks = activeWorkCategory === 'all'
+    ? works
+    : works.filter(([, , category]) => category === activeWorkCategory);
   const closeMenu = () => setMenuOpen(false);
 
   function handleSubmit(event) {
@@ -54,7 +92,7 @@ function App() {
       </button>
       <nav id="primary-nav" className={`primary-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
         <a href="#services" onClick={closeMenu}>What we do</a><a href="#inspiration" onClick={closeMenu}>Inspiration</a>
-        <a href="#concepts" onClick={closeMenu}>Our approach</a><a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <span aria-hidden="true">↗</span></a>
+        <a href="#our-work" onClick={closeMenu}>Our work</a><a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">
@@ -82,11 +120,21 @@ function App() {
         <div className="inspiration-grid">{inspiration.map(([title, type, image, alt], index) => <figure className={`inspiration-card inspiration-card-${index + 1}`} key={title}><img src={imageUrl(image)} alt={alt} loading="lazy" /><figcaption><span>{type}</span><strong>{title}</strong></figcaption></figure>)}</div>
         <p className="image-disclaimer">Images are visual references to help explore style and mood; they do not represent completed projects by Unique Home Interiors.</p>
       </section>
-      <section className="concept-section" id="concepts" aria-labelledby="concept-title">
-        <div className="concept-topline"><p className="eyebrow">Our approach</p><span>Personal by design <i aria-hidden="true">✳</i></span></div>
-        <div className="section-heading concept-heading"><div><h2 id="concept-title">Not a template.<br /><em>A starting point.</em></h2></div><p className="section-lede">These design concept references show directions we can explore together. Your home, your preferences, your plan—made one conversation at a time.</p></div>
-        <div className="concept-grid">{concepts.map(([label, title, image, alt, detail]) => <article className="concept-card" key={label}><div className="concept-image"><img src={imageUrl(image, 1200)} alt={alt} loading="lazy" /><span className="concept-badge">DESIGN CONCEPT · REFERENCE</span></div><div className="concept-meta"><span>{label}</span><span>Visual direction</span></div><h3>{title}</h3><p>{detail}</p></article>)}</div>
-        <p className="image-disclaimer">Concept imagery is illustrative only. It is not a claim of a completed client project.</p>
+      <section className="work-section" id="our-work" aria-labelledby="work-title">
+        <div className="section-heading work-heading"><div><p className="eyebrow">Selected spaces · made in 3D</p><h2 id="work-title">A look at <em>our work.</em></h2></div><div><p className="section-lede">Explore interior visualizations from our design portfolio, from welcoming living spaces to thoughtful bedroom details.</p><p className="reference-note"><span aria-hidden="true">✳</span> 3D design views from our portfolio</p></div></div>
+        <div className="work-toolbar">
+          <div className="work-filters" role="group" aria-label="Filter our design work">
+            {workCategories.map(([category, label]) => <button className={`work-filter${activeWorkCategory === category ? ' is-active' : ''}`} type="button" key={category} aria-pressed={activeWorkCategory === category} onClick={() => setActiveWorkCategory(category)}>{label}</button>)}
+          </div>
+          <p className="work-count" aria-live="polite">{visibleWorks.length} design {visibleWorks.length === 1 ? 'view' : 'views'}</p>
+        </div>
+        <div className="work-grid">
+          {visibleWorks.map(([page, title, category, alt]) => <figure className="work-card" key={page}>
+            <img src={`/works/design-${String(page).padStart(2, '0')}.webp`} alt={alt} loading="lazy" decoding="async" />
+            <figcaption><span>{workCategoryNames[category]}</span><strong>{title}</strong></figcaption>
+          </figure>)}
+        </div>
+        <p className="image-disclaimer">These images are 3D design visualizations from our portfolio.</p>
       </section>
       <section className="contact-section" id="contact" aria-labelledby="contact-title">
         <div className="contact-copy"><p className="eyebrow">Let’s make room for what matters</p><h2 id="contact-title">Tell us what<br /><em>home means to you.</em></h2><p>Share a little about your space. We’ll take it from there, together.</p><a className="contact-phone" href={`tel:${phone.replaceAll(' ', '')}`}>Or call us <strong>{phone}</strong><span aria-hidden="true">↗</span></a><div className="contact-flower" aria-hidden="true">✳</div></div>
