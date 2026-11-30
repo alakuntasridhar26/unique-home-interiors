@@ -61,7 +61,7 @@ const clients = [
   { location: 'Kondapur', name: 'Indis Viva City', image: '/clients/indis-viva-city.webp', alt: 'Exterior view of Indis Viva City in Kondapur', type: 'photo' },
 ];
 const workCategoryNames = Object.fromEntries(workCategories.slice(1));
-const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -103,13 +103,13 @@ function App() {
     <main id="main">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Thoughtful home interiors · Hyderabad</p>
+          <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Unique Home Interiors · Hyderabad</p>
           <h1 id="hero-title">A home that feels <em>like yours.</em></h1>
-          <p className="hero-intro">We bring care, clarity and a little bit of magic to the spaces you call home. Designed around your life, not just the room.</p>
+          <p className="hero-intro">Unique Home Interiors creates thoughtful home interiors in Hyderabad—from full-home design to modular kitchens, wardrobes and living spaces. We bring care, clarity and a little bit of magic to the spaces you call home.</p>
           <div className="hero-actions"><a className="button button-dark" href="#contact">Let’s plan your space <span aria-hidden="true">↗</span></a><a className="text-link" href="#services">Explore what we do <span aria-hidden="true">↓</span></a></div>
           <div className="hero-note"><span className="note-star" aria-hidden="true">✳</span><span>Made for real life.<br /><strong>Designed with you.</strong></span></div>
         </div>
-        <div className="hero-visual"><img src={imageUrl(inspiration[0][2], 1400)} alt="A warm, sunlit living room in natural tones" fetchPriority="high" />
+        <div className="hero-visual"><img src={imageUrl(inspiration[0][2], 1400)} srcSet={[720, 1100, 1400].map(width => `${imageUrl(inspiration[0][2], width)} ${width}w`).join(', ')} sizes="(max-width: 680px) 100vw, 48vw" alt="A warm, sunlit living room in natural tones" fetchPriority="high" />
           <div className="hero-image-caption"><span>AN INTERIOR, IN BALANCE</span><span>HYDERABAD · EST. WITH YOU</span></div>
           <div className="hero-stamp" aria-hidden="true"><span>HOME IS<br />A FEELING</span><b>✳</b></div>
         </div>
@@ -122,7 +122,7 @@ function App() {
       </section>
       <section className="inspiration-section" id="inspiration" aria-labelledby="inspiration-title">
         <div className="section-heading inspiration-heading"><div><p className="eyebrow">A little visual daydream</p><h2 id="inspiration-title">Find your kind<br /><em>of feeling.</em></h2></div><div><p className="section-lede">A few moods and materials to spark an idea. Save what speaks to you and bring it to our first conversation.</p><p className="reference-note"><span aria-hidden="true">✳</span> Inspiration gallery · reference imagery only</p></div></div>
-        <div className="inspiration-grid">{inspiration.map(([title, type, image, alt], index) => <figure className={`inspiration-card inspiration-card-${index + 1}`} key={title}><img src={imageUrl(image)} alt={alt} loading="lazy" /><figcaption><span>{type}</span><strong>{title}</strong></figcaption></figure>)}</div>
+        <div className="inspiration-grid">{inspiration.map(([title, type, image, alt], index) => <figure className={`inspiration-card inspiration-card-${index + 1}`} key={title}><img src={imageUrl(image)} srcSet={[480, 720, 900].map(width => `${imageUrl(image, width)} ${width}w`).join(', ')} sizes="(max-width: 680px) 50vw, 25vw" alt={alt} loading="lazy" decoding="async" /><figcaption><span>{type}</span><strong>{title}</strong></figcaption></figure>)}</div>
         <p className="image-disclaimer">Images are visual references to help explore style and mood; they do not represent completed projects by Unique Home Interiors.</p>
       </section>
       <section className="work-section" id="our-work" aria-labelledby="work-title">
