@@ -54,6 +54,12 @@ const works = [
   [32, 'Guest bedroom · worktop view', 'guest', 'Guest bedroom 3D design showing a compact study desk and storage'],
   [33, 'Guest bedroom · quiet details', 'guest', 'Guest bedroom 3D design with soft wall art and low-profile storage'],
 ];
+const clients = [
+  ['Bachupally', 'My Space 2', 3, '3D interior visualization with a timber TV feature wall'],
+  ['Miyapur', "Nikhil's Residency", 19, '3D interior visualization of a softly finished master bedroom'],
+  ['Bachupally', 'Vashikaran Residency', 7, '3D interior visualization of a green modular kitchen'],
+  ['Kondapur', "India's Viva City", 24, '3D interior visualization of a pastel kids’ bedroom'],
+];
 const workCategoryNames = Object.fromEntries(workCategories.slice(1));
 const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 
@@ -91,7 +97,7 @@ function App() {
       </button>
       <nav id="primary-nav" className={`primary-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
         <a href="#services" onClick={closeMenu}>What we do</a><a href="#inspiration" onClick={closeMenu}>Inspiration</a>
-        <a href="#our-work" onClick={closeMenu}>Our work</a><a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <span aria-hidden="true">↗</span></a>
+        <a href="#our-work" onClick={closeMenu}>Our work</a><a href="#clients" onClick={closeMenu}>Clients</a><a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">
@@ -134,6 +140,23 @@ function App() {
           </figure>)}
         </div>
         <p className="image-disclaimer">These images are 3D design visualizations from our portfolio.</p>
+      </section>
+      <section className="clients-section" id="clients" aria-labelledby="clients-title">
+        <div className="section-heading clients-heading">
+          <div><p className="eyebrow">Homes entrusted to us</p><h2 id="clients-title">Our previous <em>clients.</em></h2></div>
+          <div><p className="section-lede">A few of the homes and communities whose interiors we’ve had the pleasure of designing.</p><p className="reference-note"><span aria-hidden="true">✳</span> Proudly designed for our clients</p></div>
+        </div>
+        <div className="clients-grid">
+          {clients.map(([location, name, page, alt], index) => <article className="client-card" key={name}>
+            <div className="client-image">
+              <img src={`/works/design-${String(page).padStart(2, '0')}.webp`} alt={alt} loading="lazy" decoding="async" />
+              <span className="client-index">{String(index + 1).padStart(2, '0')}</span>
+              <span className="client-image-label">PORTFOLIO RENDER</span>
+            </div>
+            <div className="client-details"><p className="client-location">{location}</p><h3>{name}</h3></div>
+          </article>)}
+        </div>
+        <p className="image-disclaimer">These are 3D portfolio renders, not verified photographs of the named buildings or construction-site progress. The listed project names and locations were provided by Unique Home Interiors.</p>
       </section>
       <section className="contact-section" id="contact" aria-labelledby="contact-title">
         <div className="contact-copy"><p className="eyebrow">Let’s make room for what matters</p><h2 id="contact-title">Tell us what<br /><em>home means to you.</em></h2><p>Share a little about your space. We’ll take it from there, together.</p><a className="contact-phone" href={`tel:${phone.replaceAll(' ', '')}`}>Or call us <strong>{phone}</strong><span aria-hidden="true">↗</span></a><div className="contact-flower" aria-hidden="true">✳</div></div>
