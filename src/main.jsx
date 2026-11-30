@@ -84,8 +84,7 @@ function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
       <a className="brand" href="#top" aria-label="Unique Home Interiors home" onClick={closeMenu}>
-        <span className="brand-mark" aria-hidden="true">U<span>H</span></span>
-        <span className="brand-name">UNIQUE HOME <small>INTERIORS · HYDERABAD</small></span>
+        <img className="brand-logo" src="/brand-logo.webp" alt="" />
       </a>
       <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen(!menuOpen)}>
         <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span><span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
@@ -150,7 +149,7 @@ function App() {
       </section>
     </main>
     <footer className="site-footer">
-      <div className="footer-main"><a className="brand footer-brand" href="#top" aria-label="Unique Home Interiors, back to top"><span className="brand-mark" aria-hidden="true">U<span>H</span></span><span className="brand-name">UNIQUE HOME <small>INTERIORS · HYDERABAD</small></span></a><p>Spaces that feel like<br /><em>they were always yours.</em></p><div className="footer-contact"><span>Let’s talk about your home</span><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a><a href={waUrl} target="_blank" rel="noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a></div></div>
+      <div className="footer-main"><a className="brand footer-brand" href="#top" aria-label="Unique Home Interiors, back to top"><img className="brand-logo" src="/brand-logo.webp" alt="" /></a><p>Spaces that feel like<br /><em>they were always yours.</em></p><div className="footer-contact"><span>Let’s talk about your home</span><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a><a href={waUrl} target="_blank" rel="noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a></div></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Unique Home Interiors</span><a href="#top">Back to the beginning ↑</a><span>Thoughtfully designed in Hyderabad</span></div>
     </footer>
     <a className="floating-whatsapp" href={waUrl} target="_blank" rel="noreferrer" aria-label={`Chat with Unique Home Interiors on WhatsApp at ${phone}`}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28l5.9-1.6A12.6 12.6 0 1 0 16 3.2Zm0 22.1c-2 0-3.8-.6-5.3-1.6l-.4-.2-3.5.9.9-3.4-.2-.4a9.9 9.9 0 1 1 8.5 4.7Zm5.4-7.4c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.8 4.3.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.4Z"/></svg><span>Chat with us</span></a>
