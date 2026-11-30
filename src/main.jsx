@@ -55,10 +55,10 @@ const works = [
   [33, 'Guest bedroom · quiet details', 'guest', 'Guest bedroom 3D design with soft wall art and low-profile storage'],
 ];
 const clients = [
-  ['Bachupally', 'My Space 2', 3, '3D interior visualization with a timber TV feature wall'],
-  ['Miyapur', "Nikhil's Residency", 19, '3D interior visualization of a softly finished master bedroom'],
-  ['Bachupally', 'Vashikaran Residency', 7, '3D interior visualization of a green modular kitchen'],
-  ['Kondapur', "India's Viva City", 24, '3D interior visualization of a pastel kids’ bedroom'],
+  { location: 'Bachupally', name: 'My Space 2', image: '/clients/my-space-2.webp', alt: 'Exterior view of My Space 2 in Bachupally', type: 'photo' },
+  { location: 'Miyapur', name: "Nikhil's Residency", image: '/clients/nikhils-residency.webp', alt: "Exterior view of Nikhil's Residency in Miyapur", type: 'photo', portrait: true },
+  { location: 'Bachupally', name: 'Vashikaran Residency', image: '/works/design-07.webp', alt: '3D interior visualization of a green modular kitchen', type: 'render' },
+  { location: 'Kondapur', name: 'Indis Viva City', image: '/clients/indis-viva-city.webp', alt: 'Exterior view of Indis Viva City in Kondapur', type: 'photo' },
 ];
 const workCategoryNames = Object.fromEntries(workCategories.slice(1));
 const imageUrl = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
@@ -147,16 +147,16 @@ function App() {
           <div><p className="section-lede">A few of the homes and communities whose interiors we’ve had the pleasure of designing.</p><p className="reference-note"><span aria-hidden="true">✳</span> Proudly designed for our clients</p></div>
         </div>
         <div className="clients-grid">
-          {clients.map(([location, name, page, alt], index) => <article className="client-card" key={name}>
-            <div className="client-image">
-              <img src={`/works/design-${String(page).padStart(2, '0')}.webp`} alt={alt} loading="lazy" decoding="async" />
+          {clients.map(({ location, name, image, alt, type, portrait }, index) => <article className="client-card" key={name}>
+            <div className={`client-image${portrait ? ' client-image-portrait' : ''}`}>
+              <img src={image} alt={alt} loading="lazy" decoding="async" />
               <span className="client-index">{String(index + 1).padStart(2, '0')}</span>
-              <span className="client-image-label">PORTFOLIO RENDER</span>
+              <span className="client-image-label">{type === 'photo' ? 'BUILDING PHOTO' : 'PORTFOLIO RENDER'}</span>
             </div>
             <div className="client-details"><p className="client-location">{location}</p><h3>{name}</h3></div>
           </article>)}
         </div>
-        <p className="image-disclaimer">These are 3D portfolio renders, not verified photographs of the named buildings or construction-site progress. The listed project names and locations were provided by Unique Home Interiors.</p>
+        <p className="image-disclaimer">Building photos for My Space 2, Nikhil’s Residency and Indis Viva City were supplied by Unique Home Interiors. Vashikaran Residency is shown with a 3D portfolio render.</p>
       </section>
       <section className="contact-section" id="contact" aria-labelledby="contact-title">
         <div className="contact-copy"><p className="eyebrow">Let’s make room for what matters</p><h2 id="contact-title">Tell us what<br /><em>home means to you.</em></h2><p>Share a little about your space. We’ll take it from there, together.</p><a className="contact-phone" href={`tel:${phone.replaceAll(' ', '')}`}>Or call us <strong>{phone}</strong><span aria-hidden="true">↗</span></a><div className="contact-flower" aria-hidden="true">✳</div></div>
