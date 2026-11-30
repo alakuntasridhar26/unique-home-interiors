@@ -294,7 +294,9 @@ h1 em,h2 em { color:#d8b968; }
 .client-image { position:relative; overflow:hidden; background:#242018; }
 .client-image img { width:100%; aspect-ratio:4 / 3; object-fit:cover; transition:transform .5s ease; }
 .client-image-portrait img { aspect-ratio:3 / 4; }
+.client-image-zoom img { transform:scale(1.12); }
 .client-card:hover .client-image img { transform:scale(1.035); }
+.client-card:hover .client-image-zoom img { transform:scale(1.16); }
 .client-index,.client-image-label { position:absolute; bottom:.75rem; padding:.35rem .5rem; background:rgb(16 15 13 / 88%); color:#e4c879; font-size:.53rem; letter-spacing:.1em; }
 .client-index { left:.75rem; }
 .client-image-label { right:.75rem; }

@@ -55,7 +55,7 @@ const works = [
   [33, 'Guest bedroom · quiet details', 'guest', 'Guest bedroom 3D design with soft wall art and low-profile storage'],
 ];
 const clients = [
-  { location: 'Bachupally', name: 'My Space 2', image: '/clients/my-space-2.webp', alt: 'Exterior view of My Space 2 in Bachupally', type: 'photo' },
+  { location: 'Bachupally', name: 'My Space 2', image: '/clients/my-space-2.webp', alt: 'Exterior view of My Space 2 in Bachupally', type: 'photo', zoom: true },
   { location: 'Miyapur', name: "Nikhil's Residency", image: '/clients/nikhils-residency.webp', alt: "Exterior view of Nikhil's Residency in Miyapur", type: 'photo', portrait: true },
   { location: 'Bachupally', name: 'Vashikaran Residency', image: '/works/design-07.webp', alt: '3D interior visualization of a green modular kitchen', type: 'render' },
   { location: 'Kondapur', name: 'Indis Viva City', image: '/clients/indis-viva-city.webp', alt: 'Exterior view of Indis Viva City in Kondapur', type: 'photo' },
@@ -147,8 +147,8 @@ function App() {
           <div><p className="section-lede">A few of the homes and communities whose interiors we’ve had the pleasure of designing.</p><p className="reference-note"><span aria-hidden="true">✳</span> Proudly designed for our clients</p></div>
         </div>
         <div className="clients-grid">
-          {clients.map(({ location, name, image, alt, type, portrait }, index) => <article className="client-card" key={name}>
-            <div className={`client-image${portrait ? ' client-image-portrait' : ''}`}>
+          {clients.map(({ location, name, image, alt, type, portrait, zoom }, index) => <article className="client-card" key={name}>
+            <div className={`client-image${portrait ? ' client-image-portrait' : ''}${zoom ? ' client-image-zoom' : ''}`}>
               <img src={image} alt={alt} loading="lazy" decoding="async" />
               <span className="client-index">{String(index + 1).padStart(2, '0')}</span>
               <span className="client-image-label">{type === 'photo' ? 'BUILDING PHOTO' : 'PORTFOLIO RENDER'}</span>
