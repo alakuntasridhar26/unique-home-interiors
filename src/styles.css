@@ -84,6 +84,7 @@ h2 { margin:0; font-size:clamp(2.6rem,5vw,4.5rem); letter-spacing:-.045em; line-
 .contact-phone { position:relative; z-index:1; display:flex; flex-wrap:wrap; align-items:baseline; gap:.65rem; color:#c8d0c3; font-size:.71rem; text-decoration:none; }
 .contact-phone strong { color:white; font-weight:500; }
 .contact-phone span { color:#dda488; }
+.contact-links { position:relative; z-index:1; margin-top:.8rem; display:flex; flex-direction:column; align-items:flex-start; gap:.65rem; }
 .contact-flower { position:absolute; right:5%; bottom:-3rem; color:#728575; font-size:8rem; line-height:1; }
 .contact-form { padding:2.1rem; background:var(--paper); color:var(--ink); }
 .form-intro { margin-bottom:1.5rem; font:1.17rem var(--serif); }
