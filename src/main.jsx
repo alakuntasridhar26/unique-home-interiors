@@ -57,7 +57,7 @@ const works = [
 const clients = [
   { location: 'Bachupally', name: 'My Space 2', image: '/clients/my-space-2.webp', alt: 'Exterior view of My Space 2 in Bachupally', type: 'photo', zoom: true },
   { location: 'Miyapur', name: "Nikhil's Residency", image: '/clients/nikhils-residency.webp', alt: "Exterior view of Nikhil's Residency in Miyapur", type: 'photo', portrait: true },
-  { location: 'Bachupally', name: 'Vashikaran Residency', image: '/clients/vashikaran-residency.webp', alt: 'Exterior view of Vashikaran Residency in Bachupally', type: 'photo', portrait: true },
+  { location: 'Bachupally', name: 'Varshika Residency', image: '/clients/vashikaran-residency.webp', alt: 'Exterior view of Vashikaran Residency in Bachupally', type: 'photo', portrait: true },
   { location: 'Kondapur', name: 'Indis Viva City', image: '/clients/indis-viva-city.webp', alt: 'Exterior view of Indis Viva City in Kondapur', type: 'photo' },
 ];
 const workCategoryNames = Object.fromEntries(workCategories.slice(1));
