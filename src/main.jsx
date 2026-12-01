@@ -57,7 +57,7 @@ const works = [
 const clients = [
   { location: 'Bachupally', name: 'My Space 2', image: '/clients/my-space-2.webp', alt: 'Exterior view of My Space 2 in Bachupally', type: 'photo', zoom: true },
   { location: 'Miyapur', name: "Nikhil's Residency", image: '/clients/nikhils-residency.webp', alt: "Exterior view of Nikhil's Residency in Miyapur", type: 'photo', portrait: true },
-  { location: 'Bachupally', name: 'Vashikaran Residency', image: '/works/design-07.webp', alt: '3D interior visualization of a green modular kitchen', type: 'render' },
+  { location: 'Bachupally', name: 'Vashikaran Residency', image: '/clients/vashikaran-residency.webp', alt: 'Exterior view of Vashikaran Residency in Bachupally', type: 'photo', portrait: true },
   { location: 'Kondapur', name: 'Indis Viva City', image: '/clients/indis-viva-city.webp', alt: 'Exterior view of Indis Viva City in Kondapur', type: 'photo' },
 ];
 const workCategoryNames = Object.fromEntries(workCategories.slice(1));
@@ -156,7 +156,7 @@ function App() {
             <div className="client-details"><p className="client-location">{location}</p><h3>{name}</h3></div>
           </article>)}
         </div>
-        <p className="image-disclaimer">Building photos for My Space 2, Nikhil’s Residency and Indis Viva City were supplied by Unique Home Interiors. Vashikaran Residency is shown with a 3D portfolio render.</p>
+        <p className="image-disclaimer">Building photos for My Space 2, Nikhil’s Residency, Vashikaran Residency and Indis Viva City were supplied by Unique Home Interiors.</p>
       </section>
       <section className="contact-section" id="contact" aria-labelledby="contact-title">
         <div className="contact-copy"><p className="eyebrow">Let’s make room for what matters</p><h2 id="contact-title">Tell us what<br /><em>home means to you.</em></h2><p>Share a little about your space. We’ll take it from there, together.</p><a className="contact-phone" href={`tel:${phone.replaceAll(' ', '')}`}>Or call us <strong>{phone}</strong><span aria-hidden="true">↗</span></a><div className="contact-links"><a className="contact-phone" href="https://www.instagram.com/unique_home_interiors?lqvp=YXQ4aXp6NnE2MWw=" target="_blank" rel="noreferrer">Instagram <strong>@unique_home_interiors</strong><span aria-hidden="true">↗</span></a><a className="contact-phone" href="mailto:uniquehomeinteriors03@gmail.com">Email <strong>uniquehomeinteriors03@gmail.com</strong><span aria-hidden="true">↗</span></a></div><div className="contact-flower" aria-hidden="true">✳</div></div>
